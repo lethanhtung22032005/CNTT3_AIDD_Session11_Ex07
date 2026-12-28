@@ -3,7 +3,7 @@ import {existsSync, readFileSync, statSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {extname, join, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {generateWeeklyDates} from '../src/date.js';
+import {formatDateVN, generateWeeklyDates} from '../src/date.js';
 import {db} from './db.js';
 
 const distDir = resolve(fileURLToPath(new URL('../dist', import.meta.url)));
@@ -121,10 +121,25 @@ createServer(async (request, response) => {
     const clashStmt = db.prepare(
       "SELECT id FROM bookings WHERE room_id = ? AND date = ? AND status = 'booked' AND start_time < ? AND end_time > ?",
     );
+    // Lịch "Đã đặt" ở bất kỳ phòng nào mà người này đang giữ chồng giờ.
+    const ownerClashStmt = db.prepare(`
+      SELECT r.name AS roomName, b.start_time AS startTime, b.end_time AS endTime
+      FROM bookings b
+      JOIN rooms r ON r.id = b.room_id
+      WHERE b.owner = ? AND b.date = ? AND b.status = 'booked' AND b.start_time < ? AND b.end_time > ?
+      ORDER BY b.start_time ASC, b.id ASC
+    `);
+    const describeHeld = (held) => `${held.roomName} lúc ${held.startTime}–${held.endTime}`;
 
     if (!repeatWeekly) {
       const clash = clashStmt.get(roomId, date, endTime, startTime);
       if (clash) return send(response, 409, {error: 'Phòng đã có người đặt trong giờ này'});
+      const held = ownerClashStmt.get(owner, date, endTime, startTime);
+      if (held) {
+        return send(response, 409, {
+          error: `${owner} đang giữ ${describeHeld(held)} cùng ngày. Một người không giữ hai phòng chồng giờ.`,
+        });
+      }
       db.prepare("INSERT INTO bookings (room_id, owner, title, date, start_time, end_time, status) VALUES (?, ?, ?, ?, ?, ?, 'booked')").run(
         roomId, owner, title, date, startTime, endTime,
       );
@@ -138,12 +153,27 @@ createServer(async (request, response) => {
     const candidateDates = generateWeeklyDates(date, weeks);
     const conflictDates = [];
     const availableDates = [];
+    const ownerConflicts = [];
     for (const candidateDate of candidateDates) {
       if (clashStmt.get(roomId, candidateDate, endTime, startTime)) {
         conflictDates.push(candidateDate);
+        continue;
+      }
+      const held = ownerClashStmt.get(owner, candidateDate, endTime, startTime);
+      if (held) {
+        conflictDates.push(candidateDate);
+        ownerConflicts.push({date: candidateDate, ...held});
       } else {
         availableDates.push(candidateDate);
       }
+    }
+
+    if (availableDates.length === 0 && ownerConflicts.length > 0) {
+      const heldList = ownerConflicts.map((held) => `${formatDateVN(held.date)} ${describeHeld(held)}`).join('; ');
+      const roomNote = ownerConflicts.length < conflictDates.length ? ' Các tuần khác phòng đã có người đặt.' : '';
+      return send(response, 409, {
+        error: `Không còn tuần nào đặt được. ${owner} đang giữ phòng khác chồng giờ: ${heldList}.${roomNote}`,
+      });
     }
 
     if (availableDates.length === 0) {
@@ -155,6 +185,7 @@ createServer(async (request, response) => {
         error: 'Một số tuần đã có lịch đặt',
         partialConflict: true,
         conflictDates,
+        ownerConflicts,
         availableDates,
       });
     }
