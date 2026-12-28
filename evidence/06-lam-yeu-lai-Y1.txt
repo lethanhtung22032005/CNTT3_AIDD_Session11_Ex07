@@ -1,0 +1,221 @@
+# Y1: Chỉ so giờ bắt đầu
+diff --git a/server/index.js b/server/index.js
+index f89fd40..363ce09 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -129 +129 @@ createServer(async (request, response) => {
+-      WHERE b.owner = ? AND b.date = ? AND b.status = 'booked' AND b.start_time < ? AND b.end_time > ?
++      WHERE b.owner = ? AND b.date = ? AND b.status = 'booked' AND ? <> '' AND b.start_time = ?
+
+$ npm test
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (515.4589ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (11.6046ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (36.1315ms)
+✔ hai lịch liền kề đều được nhận (41.6787ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (47.8535ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (24.302ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (49.0265ms)
+✔ hủy lịch không tồn tại trả 404 (7.1666ms)
+✖ N1: đang giữ Phòng Sen thì không đặt được Phòng Trúc chồng giờ, báo rõ lý do (535.2077ms)
+✔ N2: chồng giờ kiểu trùng khít bị từ chối (116.4877ms)
+✖ N2: chồng giờ kiểu bao trùm bị từ chối (275.0055ms)
+✖ N2: chồng giờ kiểu nằm trong bị từ chối (234.5979ms)
+✖ N2: chồng giờ kiểu lấn 1 phút ở đầu bị từ chối (101.851ms)
+✖ N2: chồng giờ kiểu lấn 1 phút ở cuối bị từ chối (74.3159ms)
+✔ N3: lịch liền kề ở phòng khác vẫn đặt được (65.9231ms)
+✔ N4: lịch đã hủy không tính (75.9598ms)
+✔ N5: người khác vẫn đặt được phòng khác cùng giờ (50.4886ms)
+✔ N6: phòng đã có người đặt thì giữ nguyên câu báo cũ (38.1339ms)
+✖ N7: đặt lặp vướng một tuần thì báo ngày và lý do, chưa lưu gì (56.4702ms)
+✖ N8: chọn đặt các tuần còn trống thì bỏ tuần người đặt đang bận (74.5712ms)
+✖ N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do (83.6387ms)
+✖ N10: đặt lặp vướng mọi tuần vì cả hai lý do thì nêu đủ hai lý do (83.5521ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 13
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2267.903
+
+✖ failing tests:
+
+test at tests\one-room-per-person.test.js:27:1
+✖ N1: đang giữ Phòng Sen thì không đặt được Phòng Trúc chồng giờ, báo rõ lý do (535.2077ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-rUgmv6/app/tests/one-room-per-person.test.js:32:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\one-room-per-person.test.js:45:3
+✖ N2: chồng giờ kiểu bao trùm bị từ chối (275.0055ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-rUgmv6/app/tests/one-room-per-person.test.js:56:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\one-room-per-person.test.js:45:3
+✖ N2: chồng giờ kiểu nằm trong bị từ chối (234.5979ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-rUgmv6/app/tests/one-room-per-person.test.js:56:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\one-room-per-person.test.js:45:3
+✖ N2: chồng giờ kiểu lấn 1 phút ở đầu bị từ chối (101.851ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-rUgmv6/app/tests/one-room-per-person.test.js:56:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\one-room-per-person.test.js:45:3
+✖ N2: chồng giờ kiểu lấn 1 phút ở cuối bị từ chối (74.3159ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-rUgmv6/app/tests/one-room-per-person.test.js:56:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\one-room-per-person.test.js:89:1
+✖ N7: đặt lặp vướng một tuần thì báo ngày và lý do, chưa lưu gì (56.4702ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-rUgmv6/app/tests/one-room-per-person.test.js:92:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\one-room-per-person.test.js:100:1
+✖ N8: chọn đặt các tuần còn trống thì bỏ tuần người đặt đang bận (74.5712ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '2099-05-04',
+  +   '2099-05-11',
+      '2099-05-18'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-rUgmv6/app/tests/one-room-per-person.test.js:104:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2099-05-04', '2099-05-11', '2099-05-18' ],
+    expected: [ '2099-05-04', '2099-05-18' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\one-room-per-person.test.js:107:1
+✖ N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do (83.6387ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-rUgmv6/app/tests/one-room-per-person.test.js:111:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\one-room-per-person.test.js:117:1
+✖ N10: đặt lặp vướng mọi tuần vì cả hai lý do thì nêu đủ hai lý do (83.5521ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + true
+  - undefined
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-rUgmv6/app/tests/one-room-per-person.test.js:122:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+exit code: 1
+
+$ git checkout -- server/index.js
+$ git status --porcelain
+(sạch)

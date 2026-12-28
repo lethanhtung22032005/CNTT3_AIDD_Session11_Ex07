@@ -1,0 +1,49 @@
+# Y8: Vướng cả hai lý do ở mọi tuần nhưng giấu lý do trùng phòng
+diff --git a/server/index.js b/server/index.js
+index f89fd40..7e19cc3 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -173 +173 @@ createServer(async (request, response) => {
+-      const roomNote = ownerConflicts.length < conflictDates.length ? ' Các tuần khác phòng đã có người đặt.' : '';
++      const roomNote = false ? ' Các tuần khác phòng đã có người đặt.' : '';
+
+$ npm test
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (691.3605ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (11.8803ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (37.2149ms)
+✔ hai lịch liền kề đều được nhận (46.213ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (45.6617ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (25.2332ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (42.4841ms)
+✔ hủy lịch không tồn tại trả 404 (5.5275ms)
+✔ N1: đang giữ Phòng Sen thì không đặt được Phòng Trúc chồng giờ, báo rõ lý do (942.8759ms)
+✔ N2: chồng giờ kiểu trùng khít bị từ chối (56.6353ms)
+✔ N2: chồng giờ kiểu bao trùm bị từ chối (46.1651ms)
+✔ N2: chồng giờ kiểu nằm trong bị từ chối (38.4585ms)
+✔ N2: chồng giờ kiểu lấn 1 phút ở đầu bị từ chối (39.533ms)
+✔ N2: chồng giờ kiểu lấn 1 phút ở cuối bị từ chối (40.1917ms)
+✔ N3: lịch liền kề ở phòng khác vẫn đặt được (57.9514ms)
+✔ N4: lịch đã hủy không tính (59.1291ms)
+✔ N5: người khác vẫn đặt được phòng khác cùng giờ (39.6398ms)
+✔ N6: phòng đã có người đặt thì giữ nguyên câu báo cũ (32.1644ms)
+✔ N7: đặt lặp vướng một tuần thì báo ngày và lý do, chưa lưu gì (38.131ms)
+✔ N8: chọn đặt các tuần còn trống thì bỏ tuần người đặt đang bận (40.1015ms)
+✔ N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do (58.5088ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2179.6264
+
+exit code: 0
+
+$ git checkout -- server/index.js
+$ git status --porcelain
+(sạch)

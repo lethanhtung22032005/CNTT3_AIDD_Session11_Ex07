@@ -1,0 +1,8 @@
+Y1 Chỉ so giờ bắt đầu | ℹ tests 21 ℹ pass 13 ℹ fail 8 | ✖ N1: đang giữ Phòng Sen thì không đặt được Phòng Trúc chồng giờ, báo rõ lý do; ✖ N2: chồng giờ kiểu bao trùm bị từ chối; ✖ N2: chồng giờ kiểu nằm trong bị từ chối; ✖ N2: chồng giờ kiểu lấn 1 phút ở đầu bị từ chối; ✖ N2: chồng giờ kiểu lấn 1 phút ở cuối bị từ chối; ✖ N7: đặt lặp vướng một tuần thì báo ngày và lý do, chưa lưu gì; ✖ N8: chọn đặt các tuần còn trống thì bỏ tuần người đặt đang bận; ✖ N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do | sạch
+Y2 Tính cả lịch liền kề phía trước | ℹ tests 21 ℹ pass 19 ℹ fail 2 | ✖ hai lịch liền kề đều được nhận; ✖ N3: lịch liền kề ở phòng khác vẫn đặt được | sạch
+Y3 Tính cả lịch liền kề phía sau | ℹ tests 21 ℹ pass 20 ℹ fail 1 | ✖ N3: lịch liền kề ở phòng khác vẫn đặt được | sạch
+Y4 Tính cả lịch đã hủy | ℹ tests 21 ℹ pass 20 ℹ fail 1 | ✖ N4: lịch đã hủy không tính | sạch
+Y5 Không phân biệt người đặt | ℹ tests 21 ℹ pass 20 ℹ fail 1 | ✖ N5: người khác vẫn đặt được phòng khác cùng giờ | sạch
+Y6 Bỏ quy tắc khi đặt lặp | ℹ tests 21 ℹ pass 18 ℹ fail 3 | ✖ N7: đặt lặp vướng một tuần thì báo ngày và lý do, chưa lưu gì; ✖ N8: chọn đặt các tuần còn trống thì bỏ tuần người đặt đang bận; ✖ N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do | sạch
+Y7 Dùng lại câu báo phòng đã có người đặt | ℹ tests 21 ℹ pass 20 ℹ fail 1 | ✖ N1: đang giữ Phòng Sen thì không đặt được Phòng Trúc chồng giờ, báo rõ lý do | sạch
+Y8 Vướng cả hai lý do ở mọi tuần nhưng giấu lý do trùng phòng | ℹ tests 21 ℹ pass 21 ℹ fail 0 | xanh hết | sạch

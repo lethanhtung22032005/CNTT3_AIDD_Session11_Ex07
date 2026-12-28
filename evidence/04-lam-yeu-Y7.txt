@@ -1,0 +1,69 @@
+# Y7: Dùng lại câu báo phòng đã có người đặt
+diff --git a/server/index.js b/server/index.js
+index f89fd40..3a36b2e 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -140 +140 @@ createServer(async (request, response) => {
+-          error: `${owner} đang giữ ${describeHeld(held)} cùng ngày. Một người không giữ hai phòng chồng giờ.`,
++          error: 'Phòng đã có người đặt trong giờ này',
+
+$ npm test
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (842.0726ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (11.3815ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (157.1906ms)
+✔ hai lịch liền kề đều được nhận (50.4568ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (43.7362ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (23.1669ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (46.7615ms)
+✔ hủy lịch không tồn tại trả 404 (7.1193ms)
+✖ N1: đang giữ Phòng Sen thì không đặt được Phòng Trúc chồng giờ, báo rõ lý do (1044.873ms)
+✔ N2: chồng giờ kiểu trùng khít bị từ chối (76.5951ms)
+✔ N2: chồng giờ kiểu bao trùm bị từ chối (54.6978ms)
+✔ N2: chồng giờ kiểu nằm trong bị từ chối (190.8509ms)
+✔ N2: chồng giờ kiểu lấn 1 phút ở đầu bị từ chối (61.4378ms)
+✔ N2: chồng giờ kiểu lấn 1 phút ở cuối bị từ chối (52.9222ms)
+✔ N3: lịch liền kề ở phòng khác vẫn đặt được (54.5917ms)
+✔ N4: lịch đã hủy không tính (54.0266ms)
+✔ N5: người khác vẫn đặt được phòng khác cùng giờ (37.7979ms)
+✔ N6: phòng đã có người đặt thì giữ nguyên câu báo cũ (28.8216ms)
+✔ N7: đặt lặp vướng một tuần thì báo ngày và lý do, chưa lưu gì (31.3103ms)
+✔ N8: chọn đặt các tuần còn trống thì bỏ tuần người đặt đang bận (39.3472ms)
+✔ N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do (52.9848ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2335.9821
+
+✖ failing tests:
+
+test at tests\one-room-per-person.test.js:27:1
+✖ N1: đang giữ Phòng Sen thì không đặt được Phòng Trúc chồng giờ, báo rõ lý do (1044.873ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'Phòng đã có người đặt trong giờ này'
+      at assertOwnerBusyMessage (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-Kvt96U/app/tests/one-room-per-person.test.js:21:10)
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-Kvt96U/app/tests/one-room-per-person.test.js:33:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Phòng đã có người đặt trong giờ này',
+    expected: 'Phòng đã có người đặt trong giờ này',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+exit code: 1
+
+$ git checkout -- server/index.js
+$ git status --porcelain
+(sạch)

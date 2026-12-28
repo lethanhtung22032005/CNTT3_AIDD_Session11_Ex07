@@ -1,0 +1,33 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (686.7497ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (17.3171ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (36.3316ms)
+✔ hai lịch liền kề đều được nhận (43.0163ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (45.1688ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (25.2386ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (51.6637ms)
+✔ hủy lịch không tồn tại trả 404 (7.4713ms)
+✔ N1: đang giữ Phòng Sen thì không đặt được Phòng Trúc chồng giờ, báo rõ lý do (659.1942ms)
+✔ N2: chồng giờ kiểu trùng khít bị từ chối (87.8151ms)
+✔ N2: chồng giờ kiểu bao trùm bị từ chối (59.1071ms)
+✔ N2: chồng giờ kiểu nằm trong bị từ chối (54.9221ms)
+✔ N2: chồng giờ kiểu lấn 1 phút ở đầu bị từ chối (54.1331ms)
+✔ N2: chồng giờ kiểu lấn 1 phút ở cuối bị từ chối (56.0375ms)
+✔ N3: lịch liền kề ở phòng khác vẫn đặt được (76.2092ms)
+✔ N4: lịch đã hủy không tính (53.1904ms)
+✔ N5: người khác vẫn đặt được phòng khác cùng giờ (41.8185ms)
+✔ N6: phòng đã có người đặt thì giữ nguyên câu báo cũ (34.9153ms)
+✔ N7: đặt lặp vướng một tuần thì báo ngày và lý do, chưa lưu gì (53.088ms)
+✔ N8: chọn đặt các tuần còn trống thì bỏ tuần người đặt đang bận (57.0806ms)
+✔ N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do (57.7331ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1793.0137

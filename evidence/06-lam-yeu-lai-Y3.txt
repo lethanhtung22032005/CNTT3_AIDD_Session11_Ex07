@@ -1,0 +1,70 @@
+# Y3: Tính cả lịch liền kề phía sau
+diff --git a/server/index.js b/server/index.js
+index f89fd40..752cdec 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -129 +129 @@ createServer(async (request, response) => {
+-      WHERE b.owner = ? AND b.date = ? AND b.status = 'booked' AND b.start_time < ? AND b.end_time > ?
++      WHERE b.owner = ? AND b.date = ? AND b.status = 'booked' AND b.start_time <= ? AND b.end_time > ?
+
+$ npm test
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (903.3923ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (14.9433ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (61.5105ms)
+✔ hai lịch liền kề đều được nhận (88.8761ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (55.2225ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (24.1323ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (46.876ms)
+✔ hủy lịch không tồn tại trả 404 (5.9105ms)
+✔ N1: đang giữ Phòng Sen thì không đặt được Phòng Trúc chồng giờ, báo rõ lý do (618.0537ms)
+✔ N2: chồng giờ kiểu trùng khít bị từ chối (62.7198ms)
+✔ N2: chồng giờ kiểu bao trùm bị từ chối (69.6807ms)
+✔ N2: chồng giờ kiểu nằm trong bị từ chối (72.0219ms)
+✔ N2: chồng giờ kiểu lấn 1 phút ở đầu bị từ chối (83.444ms)
+✔ N2: chồng giờ kiểu lấn 1 phút ở cuối bị từ chối (76.2845ms)
+✖ N3: lịch liền kề ở phòng khác vẫn đặt được (55.3519ms)
+✔ N4: lịch đã hủy không tính (67.8143ms)
+✔ N5: người khác vẫn đặt được phòng khác cùng giờ (39.6512ms)
+✔ N6: phòng đã có người đặt thì giữ nguyên câu báo cũ (29.8952ms)
+✔ N7: đặt lặp vướng một tuần thì báo ngày và lý do, chưa lưu gì (80.326ms)
+✔ N8: chọn đặt các tuần còn trống thì bỏ tuần người đặt đang bận (86.4133ms)
+✔ N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do (77.7537ms)
+✔ N10: đặt lặp vướng mọi tuần vì cả hai lý do thì nêu đủ hai lý do (68.3206ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1989.2868
+
+✖ failing tests:
+
+test at tests\one-room-per-person.test.js:61:1
+✖ N3: lịch liền kề ở phòng khác vẫn đặt được (55.3519ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 201
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-W5MVw3/app/tests/one-room-per-person.test.js:65:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+exit code: 1
+
+$ git checkout -- server/index.js
+$ git status --porcelain
+(sạch)

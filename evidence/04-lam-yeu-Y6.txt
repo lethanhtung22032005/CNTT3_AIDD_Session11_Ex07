@@ -1,0 +1,110 @@
+# Y6: Bỏ quy tắc khi đặt lặp
+diff --git a/server/index.js b/server/index.js
+index f89fd40..70c11df 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -162 +162 @@ createServer(async (request, response) => {
+-      const held = ownerClashStmt.get(owner, candidateDate, endTime, startTime);
++      const held = null;
+
+$ npm test
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (967.8185ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (19.3213ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (41.7901ms)
+✔ hai lịch liền kề đều được nhận (47.7488ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (37.6768ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (20.4548ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (41.3485ms)
+✔ hủy lịch không tồn tại trả 404 (8.582ms)
+✔ N1: đang giữ Phòng Sen thì không đặt được Phòng Trúc chồng giờ, báo rõ lý do (1011.3744ms)
+✔ N2: chồng giờ kiểu trùng khít bị từ chối (98.1056ms)
+✔ N2: chồng giờ kiểu bao trùm bị từ chối (56.1138ms)
+✔ N2: chồng giờ kiểu nằm trong bị từ chối (46.8164ms)
+✔ N2: chồng giờ kiểu lấn 1 phút ở đầu bị từ chối (46.5221ms)
+✔ N2: chồng giờ kiểu lấn 1 phút ở cuối bị từ chối (40.8727ms)
+✔ N3: lịch liền kề ở phòng khác vẫn đặt được (49.7599ms)
+✔ N4: lịch đã hủy không tính (48.9867ms)
+✔ N5: người khác vẫn đặt được phòng khác cùng giờ (39.7078ms)
+✔ N6: phòng đã có người đặt thì giữ nguyên câu báo cũ (24.4819ms)
+✖ N7: đặt lặp vướng một tuần thì báo ngày và lý do, chưa lưu gì (49.8952ms)
+✖ N8: chọn đặt các tuần còn trống thì bỏ tuần người đặt đang bận (49.7115ms)
+✖ N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do (57.5065ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 18
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2171.0991
+
+✖ failing tests:
+
+test at tests\one-room-per-person.test.js:89:1
+✖ N7: đặt lặp vướng một tuần thì báo ngày và lý do, chưa lưu gì (49.8952ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-saEWcF/app/tests/one-room-per-person.test.js:92:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\one-room-per-person.test.js:100:1
+✖ N8: chọn đặt các tuần còn trống thì bỏ tuần người đặt đang bận (49.7115ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '2099-05-04',
+  +   '2099-05-11',
+      '2099-05-18'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-saEWcF/app/tests/one-room-per-person.test.js:104:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2099-05-04', '2099-05-11', '2099-05-18' ],
+    expected: [ '2099-05-04', '2099-05-18' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\one-room-per-person.test.js:107:1
+✖ N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do (57.5065ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/lam-hong-saEWcF/app/tests/one-room-per-person.test.js:111:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+exit code: 1
+
+$ git checkout -- server/index.js
+$ git status --porcelain
+(sạch)
