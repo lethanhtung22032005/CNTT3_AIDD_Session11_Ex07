@@ -37,6 +37,7 @@ Cho trước chung: Nam đã giữ Phòng Sen 09:00–10:00.
 | N7 | Từ chối (lặp) | Nam đặt lặp 3 tuần ở Phòng Trúc, vướng tuần 2 | 409 `partialConflict`; `ownerConflicts` nêu ngày, phòng, giờ; chưa lưu buổi nào |
 | N8 | Đường đúng (lặp) | Như N7 nhưng chọn đặt các tuần còn trống | 201, chỉ lưu tuần 1 và 3 |
 | N9 | Từ chối (lặp) | Nam vướng mọi tuần của chuỗi | 409, không có `partialConflict`, câu báo nêu lý do người đặt đang bận, không lưu |
+| N10 | Từ chối (lặp) | Mọi tuần đều vướng, tuần thì vì Nam bận, tuần thì vì phòng có người đặt | 409, câu báo nêu đủ hai lý do, không lưu |
 
 ## 5. Ngoài phạm vi
 

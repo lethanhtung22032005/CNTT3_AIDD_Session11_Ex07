@@ -113,3 +113,14 @@ test('N9: đặt lặp vướng mọi tuần thì từ chối và nêu lý do', 
   assertOwnerBusyMessage(response.body.error);
   assert.deepEqual(await withTitle('N9 chuỗi'), []);
 });
+
+test('N10: đặt lặp vướng mọi tuần vì cả hai lý do thì nêu đủ hai lý do', async () => {
+  await holdSen('2099-07-06');
+  assert.equal((await app.book({roomId: TRUC, owner: 'Hà', title: 'N10 Hà giữ Trúc', date: '2099-07-13'})).status, 201);
+  const response = await app.book({roomId: TRUC, title: 'N10 chuỗi', date: '2099-07-06', startTime: '09:30', endTime: '10:30', repeatWeekly: true, weeks: 2});
+  assert.equal(response.status, 409);
+  assert.equal(response.body.partialConflict, undefined);
+  assertOwnerBusyMessage(response.body.error);
+  assert.match(response.body.error, /phòng đã có người đặt/);
+  assert.deepEqual(await withTitle('N10 chuỗi'), []);
+});
